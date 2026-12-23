@@ -140,11 +140,11 @@ async def main() -> None:
     assert r1_iso.metadata["ok"] is True
     assert r1_iso.metadata["speedup_ratio"] >= 1.0
 
-    # Case 2: Simulated 92% VRAM pressure -> OOM Pre-Flight Policy Router (nnunet-cbct-3d & Qwen3-30B)
-    r2_cbct = await ctx.tools["vram_plan_route"].handler(
+    # Case 2: Simulated 92% VRAM pressure -> OOM Pre-Flight Policy Router
+    r2_relay = await ctx.tools["vram_plan_route"].handler(
         sys.modules["qwenpaw.plugins.tools"].ToolContext(),
         {
-            "task_name": "nnunet-cbct-3d 口腔3D牙齿分割",
+            "task_name": "ComfyUI Flux 图像生成",
             "required_vram_mb": 8192,
             "simulate_vram_pressure": True,
             "simulated_used_pct": 92.0,
@@ -154,10 +154,9 @@ async def main() -> None:
             "allow_cloud_fallback": True,
         },
     )
-    print("\n=== CASE 2A: 显存告急 (92%) 下的 OralCBCT nnUNet 3D 准入路由 ===")
-    print(json.dumps(r2_cbct.metadata, ensure_ascii=False, indent=2))
-    assert r2_cbct.metadata["decision"] in ("RELAY_TO_CPU_PCORE", "FALLBACK_CLOUD", "DOWNGRADE_QUANT")
-    assert "三件套联动提示" in r2_cbct.metadata["synergy_note"]
+    print("\n=== CASE 2A: 显存告急 (92%) 下的 GPU -> CPU P-Core 无缝接力路由 ===")
+    print(json.dumps(r2_relay.metadata, ensure_ascii=False, indent=2))
+    assert r2_relay.metadata["decision"] in ("RELAY_TO_CPU_PCORE", "FALLBACK_CLOUD", "DOWNGRADE_QUANT")
 
     r2_quant = await ctx.tools["vram_plan_route"].handler(
         sys.modules["qwenpaw.plugins.tools"].ToolContext(),

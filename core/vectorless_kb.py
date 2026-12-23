@@ -29,7 +29,6 @@ DEFAULT_SYNONYM_CLUSTERS: List[List[str]] = [
     ["挂起", "sigstop", "sigcont", "冻结", "让路", "抢占", "零抢占"],
     ["快照", "checkpoint", "shm", "/dev/shm", "双缓冲", "sigusr1"],
     ["功耗", "温度", "散热", "rapl", "瓦特", "延迟", "ttft", "吞吐", "性能"],
-    ["口腔", "cbct", "nnunet", "牙位", "分割", "3d", "三件套", "联动"],
     ["异常", "报错", "故障", "崩溃", "死锁", "卡死", "排障", "排查"],
 ]
 
@@ -56,7 +55,7 @@ VRAM Guard 在任务启动前执行强制资源准入探针（预留 1024 MB 安
 ## 3. 常见本地模型显存需求参考表
 - Qwen3-8B / Qwen2.5-7B：FP16 约 16 GB，Q8_0 约 9 GB，Q4_K_M 约 5.5 GB。
 - Qwen3-30B-A3B (MoE)：Q4_K_M 约 18.5 GB，Q3_K_M 约 14.2 GB（适合 16GB RTX 5060 Ti）。
-- nnUNet 口腔 CBCT 3D 牙齿分割：单次推理建议预留 6 GB–10 GB 可用显存。
+- ComfyUI Flux / SDXL 图像生成：单次推理建议预留 8 GB–12 GB 可用显存。
 """,
     "playbooks/02_egpu_failover_and_hetero_cpu.md": """# USB4 外置独显容错接力与大小核异构调度手册
 
@@ -73,7 +72,7 @@ VRAM Guard 在任务启动前执行强制资源准入探针（预留 1024 MB 安
 - 首字延迟 TTFT 从 31.09 ms 降至 10.92 ms（-64.9%）；
 - Intel RAPL 封装平均功耗从 70.96 W 降至 59.30 W，峰值温度从 101°C 降至 86°C。
 """,
-    "playbooks/03_zero_vram_kb_and_suite_synergy.md": """# 0 MB 显存零向量知识检索与三件套联动规范
+    "playbooks/03_zero_vram_kb_architecture.md": """# 0 MB 显存零向量目录树知识检索架构
 
 ## 1. 为什么采用 0 MB 显存零向量目录树检索
 传统本地 RAG 方案常驻 BGE/M3E 等 Embedding 模型，会额外占用 1.5 GB–4 GB 显存，严重挤压本地大模型上下文窗口。
@@ -82,9 +81,8 @@ VRAM Guard 复用 ForgeOS-Kit 的零向量目录树引擎，采用“目录路�
 ## 2. 亚毫秒级 SIGSTOP 闲时建索让路
 在 Linux 端侧部署时，后台索引子进程运行于 nice +19 与 ionice -c 3，当检测到前台算力激活时通过 SIGSTOP 在 0.011–0.020 ms 内瞬时冻结让路，算力释放后 0.008–0.009 ms 内 SIGCONT 恢复。
 
-## 3. QwenPaw 参赛三件套联动闭环
-- 联动 OralCBCT 3D Studio（口腔 CBCT 3D 分割插件）：启动 nnUNet 3D 分割前先调用 VRAM Guard 探针与路由评估，防止爆显存。
-- 联动口腔医学多教材审校 Agent：当 3D 牙位校验发现编号冲突或临床疑点时，引导用户检索权威教材精确页码。
+## 3. 多格式本地目录即插即用
+支持直接挂载本机任意 `.md / .txt / .docx` 文档目录，实时解析目录大纲与行号锚点，无需预先构建或持久化重型向量数据库。
 """,
 }
 

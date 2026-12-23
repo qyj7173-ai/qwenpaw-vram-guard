@@ -143,14 +143,7 @@ def plan_compute_route(
                 "或先清理现有 GPU 占用进程后重试。",
             ]
 
-    # Suite synergy hint (OralCBCT 3D Studio & Textbook Auditor)
     synergy_note = ""
-    low_task = task_name.lower()
-    if any(k in low_task for k in ("cbct", "nnunet", "tooth", "dental", "3d", "口腔")):
-        synergy_note = (
-            "【三件套联动提示】检测到医学 3D 分割/口腔 CBCT 重载任务：VRAM Guard 已完成推理前显存准入核验。"
-            "若后续 OralCBCT 3D Studio 牙位校验发现编号冲突或临床疑点，可继续调用口腔教材审校 Agent 检索权威页码依据。"
-        )
 
     plan_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return {

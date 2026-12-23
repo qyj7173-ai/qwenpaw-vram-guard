@@ -313,16 +313,16 @@
 
               <div class="fc-row">
                 <select id="fc-preset" class="fc-select" style="flex:1;min-width:170px;">
-                  <option value="nnunet-cbct-3d 口腔3D牙齿分割|8192">OralCBCT nnUNet 3D 分割 (8192 MB)</option>
+                  <option value="ComfyUI Flux 图像生成|8192">ComfyUI Flux 图像生成 (8192 MB)</option>
                   <option value="Qwen3-30B-A3B 本地推理|14500">Qwen3-30B-A3B 本地推理 (14500 MB)</option>
-                  <option value="ComfyUI Flux 图像生成|12288">ComfyUI Flux 生图 (12288 MB)</option>
+                  <option value="Qwen3-8B 日常对话|5600">Qwen3-8B 日常对话 (5600 MB)</option>
                 </select>
                 <label style="font-size:11.5px;color:#CBD5E1;display:inline-flex;align-items:center;gap:4px;"><input id="fc-opt-sim" type="checkbox" checked/>92% 告急</label>
                 <button id="fc-btn-route" class="fc-btn fc-btn-primary">防 OOM 路由</button>
                 <button id="fc-btn-relay-sudden" class="fc-btn fc-btn-warn">突发掉卡接力</button>
                 <button id="fc-btn-relay-safe" class="fc-btn">四步安全弹出</button>
               </div>
-              <div id="fc-route-out" class="fc-subpanel" style="font-size:12px;margin-bottom:8px;">点击「防 OOM 路由」验证显存告急下 GPU → CPU P-Core 无缝切换（含 OralCBCT 三件套联动）。</div>
+              <div id="fc-route-out" class="fc-subpanel" style="font-size:12px;margin-bottom:8px;">点击「防 OOM 路由」验证显存告急下 GPU → CPU P-Core 无缝切换与自动量化降级。</div>
               <div id="fc-relay-out" class="fc-subpanel" style="font-size:12px;">点击「突发掉卡接力」或「四步安全弹出」查看 &lt;1.0s 四步流水线耗时分解。</div>
             </section>
 
@@ -341,7 +341,7 @@
 
               <div class="fc-row">
                 <button class="fc-qpill" data-q="外置显卡掉线 爆显存降级 零显存检索">eGPU 掉卡与 OOM 降级</button>
-                <button class="fc-qpill" data-q="OralCBCT 3D 牙齿分割 显存准入 三件套联动">OralCBCT 三件套联动</button>
+                <button class="fc-qpill" data-q="0 MB 显存 零向量 目录树 SIGSTOP 让路">零显存目录树与让路</button>
                 <button class="fc-qpill" data-q="大小核 异构隔离 P-Core THP 吞吐">大小核 P-Core 隔离</button>
               </div>
               <div class="fc-row">
