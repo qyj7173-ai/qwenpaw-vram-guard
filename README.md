@@ -5,7 +5,7 @@
 [![Zero-Deps](https://img.shields.io/badge/Python_Deps-Stdlib_Only-10b981.svg)]()
 
 > **作者**：`super_loong` ｜ **协议**：Apache License 2.0  
-> **技术源流**：从开源系统级异构算力套件 **ForgeOS-Kit** 轻量化抽离并重构为跨平台、零重依赖的 QwenPaw 前后端一体插件。
+> **技术源流**：从作者自研的开源系统级异构算力套件 **ForgeOS-Kit** 轻量化抽离并重构为跨平台、零重依赖的 QwenPaw 前后端一体插件。
 
 ---
 
