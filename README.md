@@ -4,7 +4,6 @@
 [![QwenPaw](https://img.shields.io/badge/QwenPaw-%3E%3D2.3.1-0ea5e9.svg)]()
 [![Zero-Deps](https://img.shields.io/badge/Python_Deps-Stdlib_Only-10b981.svg)]()
 
-> **ModelScope / AgentScope「QwenPaw 插件与 Agent Card 开发大赛」· 赛道二：功能扩展插件**  
 > **作者**：`super_loong` ｜ **协议**：Apache License 2.0  
 > **技术源流**：从开源系统级异构算力套件 **ForgeOS-Kit** 轻量化抽离并重构为跨平台、零重依赖的 QwenPaw 前后端一体插件。
 
@@ -52,11 +51,12 @@ VRAM Guard 的策略阈值与接力流水线模型基于作者在 **Redmi Book 1
 
 ---
 
-## 参赛「三件套」联动闭环
+## 典型本地重载场景协同
 
-VRAM Guard 在作者的 QwenPaw 参赛三件套中承担**底层算力守门员**角色：
-- **联动 OralCBCT 3D Studio（赛道二）**：当检测到 `nnunet-cbct-3d` 等医学 3D 重载任务时，自动执行推理前显存准入核验，防止爆显存并给出三件套联动指引；
-- **联动口腔医学多教材审校 Agent（赛道一）**：在 3D 分割校验发现异常或临床疑点时，衔接教材精确页码溯源审校。
+VRAM Guard 作为 QwenPaw 的底层算力守门员，天然适配各类本地重载工作流：
+- **本地大模型推理（llama.cpp / Ollama / Qwen3）**：启动前核验显存余量、自动推荐合适量化档位（如 `Q4_K_M / Q3_K_M`）或 P-Core 隔离运行；
+- **多模态生图与科研 3D 计算（ComfyUI / nnUNet 医学影像分割）**：推理前自动拦截 OOM 风险并定位高显存占用进程，避免拖垮系统桌面；
+- **端侧私有知识库**：严格 0 MB 显存消耗完成本地 `.md / .txt / .docx` 目录检索与行号溯源，绝不挤占主模型显存。
 
 ---
 
