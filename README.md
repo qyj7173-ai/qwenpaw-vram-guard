@@ -5,7 +5,7 @@
 [![Zero-Deps](https://img.shields.io/badge/Python_Deps-Stdlib_Only-10b981.svg)]()
 
 > **作者**：`super_loong` ｜ **协议**：Apache License 2.0  
-> **技术源流**：从作者自研的开源系统级异构算力套件 **ForgeOS-Kit** 轻量化抽离并重构为跨平台、零重依赖的 QwenPaw 前后端一体插件。
+> **项目渊源与演进**：本项目是作者在操作系统应用设计大赛中的原创系统级项目 **ForgeOS-Kit**（GitLab 原项目仓库：https://gitlab.eduxiji.net/T2026104109914085/project3331747-430455 ）向 AI Agent 生态的**轻量化重构与跨平台延伸**，将其大小核异构隔离、GPU/CPU 容错接力与零显存检索架构演进为原生适配 Windows / Linux 的 QwenPaw 前后端一体插件（在 Linux 下仍可直接桥接原版守护进程）。
 
 ---
 
