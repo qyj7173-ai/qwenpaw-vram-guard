@@ -1,7 +1,7 @@
 {
   "id": "vram-guard",
   "name": "VRAM Guard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "app",
   "description": "Cross-platform VRAM & heterogeneous compute guardian for QwenPaw: real-time GPU/RAM/P-Core telemetry, OOM pre-flight policy router, USB4 eGPU failover relay, and 0 MB VRAM vectorless knowledge search (derived from ForgeOS-Kit).",
   "author": "super_loong",

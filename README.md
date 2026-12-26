@@ -1,11 +1,12 @@
-# VRAM Guard — 显存守卫与异构算力调度插件（QwenPaw `v2.3.1`）
+# VRAM Guard `v1.1.0` — 通用零依赖 MCP Server + QwenPaw Desktop 双模异构算力插件
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![MCP](https://img.shields.io/badge/MCP-2024--11--05_Stdio-8b5cf6.svg)]()
 [![QwenPaw](https://img.shields.io/badge/QwenPaw-%3E%3D2.3.1-0ea5e9.svg)]()
 [![Zero-Deps](https://img.shields.io/badge/Python_Deps-Stdlib_Only-10b981.svg)]()
 
-> **作者**：`super_loong` ｜ **协议**：Apache License 2.0  
-> **项目渊源与演进**：本项目是作者在操作系统应用设计大赛中的原创系统级项目 **ForgeOS-Kit**（GitLab 原项目仓库：https://gitlab.eduxiji.net/T2026104109914085/project3331747-430455 ）向 AI Agent 生态的**轻量化重构与跨平台延伸**，将其大小核异构隔离、GPU/CPU 容错接力与零显存检索架构演进为原生适配 Windows / Linux 的 QwenPaw 前后端一体插件（在 Linux 下仍可直接桥接原版守护进程）。
+> **作者**：`super_loong` ｜ **版本**：`v1.1.0`（Dual-Mode：通用标准 MCP Server + QwenPaw Desktop 插件）｜ **协议**：Apache License 2.0  
+> **项目渊源与演进**：本项目是作者在操作系统应用设计大赛中的原创系统级项目 **ForgeOS-Kit**（GitLab 原项目仓库：https://gitlab.eduxiji.net/T2026104109914085/project3331747-430455 ）向 AI Agent 生态的**轻量化重构与跨平台延伸**，将其大小核异构隔离、GPU/CPU 容错接力与零显存检索架构演进为原生适配 Windows / Linux 的通用 MCP 算力底座与 QwenPaw 前后端一体插件（在 Linux 下仍可直接桥接原版守护进程）。
 
 ---
 
@@ -60,7 +61,56 @@ VRAM Guard 作为 QwenPaw 的底层算力守门员，天然适配各类本地重
 
 ---
 
-## 安装与使用
+## 通用 MCP 接入指南（零 `pip` 依赖，适配任意 Agent 客户端）
+
+`v1.1.0` 新增 **`mcp_server.py`** —— 一个 **100% Python 标准库实现的标准 MCP stdio JSON-RPC 2.0 Server**（协议 `2024-11-05`），**无需 `pip install` 任何依赖**，Python 3.9+ 在 Windows / Linux / macOS 开箱即用，可无缝接入 **Cursor、Claude Desktop、Claude Code、Antigravity、Windsurf、Cline、Cherry Studio** 等任意 MCP 客户端。
+
+### 6 个标准 MCP 工具
+
+| 工具名 | 功能说明 |
+| :--- | :--- |
+| `probe_hardware` | 实时探测 NVIDIA 显存、系统 RAM、P-Core/E-Core 拓扑与逐核利用率；无独显优雅降级 |
+| `plan_vram_route` | 任务前防 OOM 策略路由（预留 1024 MB 安全护栏）：`ALLOW_GPU` / `DOWNGRADE_QUANT` / `RELAY_TO_CPU_PCORE` / `FALLBACK_CLOUD` / `REJECT_OOM_RISK` |
+| `benchmark_hetero_isolation` | 真机运行大小核异构隔离对比实测（Win32 `SetThreadAffinityMask` / Linux `os.sched_setaffinity`） |
+| `run_with_core_affinity` | 按大小核绑定运行任意本地命令：`tier="p_core"` 锁性能大核（高优先级），`tier="e_core"` 锁效能小核（低优先级不卡前台） |
+| `simulate_egpu_relay` | USB4 外置显卡四步容错接力 / 安全弹出演练（`< 1000 ms` SLA） |
+| `zero_vram_search` | **严格 0 MB 显存**三层目录树 + 同义词扩展 + BM25 知识检索，支持任意本地 `.md/.txt/.docx` 目录 |
+
+### 各客户端一键配置
+
+将 `<PATH_TO_REPO>` 替换为本仓库绝对路径（Windows 路径用 `\\` 或 `/`）：
+
+- **Cursor**（`.cursor/mcp.json`） / **Windsurf** / **Cline** / **Cherry Studio** / **Claude Desktop**：
+  ```json
+  {
+    "mcpServers": {
+      "vram-guard": {
+        "command": "python",
+        "args": ["<PATH_TO_REPO>/mcp_server.py"]
+      }
+    }
+  }
+  ```
+- **Claude Code**（一行命令）：
+  ```bash
+  claude mcp add vram-guard -- python <PATH_TO_REPO>/mcp_server.py
+  ```
+- **Antigravity**（`C:\Users\<USER>\.gemini\config\mcp_config.json`）：
+  ```json
+  {
+    "mcpServers": {
+      "vram_guard_mcp": {
+        "command": "python",
+        "args": ["<PATH_TO_REPO>/mcp_server.py"],
+        "env": { "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1" }
+      }
+    }
+  }
+  ```
+
+---
+
+## 安装与使用（QwenPaw Desktop & 离线自检）
 
 ### 方式一：QwenPaw Desktop 插件市场 / 本地 ZIP 安装
 1. 在 QwenPaw Desktop（`v2.3.1+`）进入 **扩展 → 插件 → 从本地 ZIP 或 URL 安装**；
@@ -70,9 +120,10 @@ VRAM Guard 作为 QwenPaw 的底层算力守门员，天然适配各类本地重
    - *“模拟 92% 显存告急，评估启动 8192 MB 的 nnunet-cbct-3d 任务该怎么调度”*
    - *“用零显存目录树检索外置显卡掉线和 OOM 降级方案”*
 
-### 方式二：离线端到端自动化自检
+### 方式二：离线端到端自动化自检（QwenPaw 插件 + 通用 MCP Server）
 ```bash
 python3 tests/run_e2e_cases.py
+python3 tests/test_mcp_stdio.py
 ```
 
 ---
